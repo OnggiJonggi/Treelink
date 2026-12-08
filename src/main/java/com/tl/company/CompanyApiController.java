@@ -198,7 +198,7 @@ public class CompanyApiController {
 		// 관리자 권한 : 전체 조회
 		if(isAdmin) search.setVisible(true);
 			
-		// 권한 없으면 손가락이나 빠쇼
+		// 일반 권한 : 공개된 작업 현황만 조회
 		else search.setVisible(false);
 		
 		result = companyService.getManagement(search);
@@ -266,7 +266,7 @@ public class CompanyApiController {
 	 * 평가 수정 - 상위 항목 수정 없이 하위 항목만 수정한다면,
 	 * 프론트는 상위 항목 점수를 수정해 보여주지만 수정된 점수를 보내주지는 않음
 	 * 
-	 * ☆☆☆☆☆유일하게 이 메서드만 @RequestBody 가 쓰여요!!
+	 * [주의] 본 메서드만 @RequestBody 사용
 	 * 일반 파라미터 방식은 파라미터가 많아서 오류남
 	 */
 	@PostMapping("{encCompanyNo}/eval")

@@ -17,14 +17,14 @@ QUOTA UNLIMITED ON TREELINK;
 GRANT CONNECT, RESOURCE TO TREELINK;
 
 --------------------------- 계정 삭제 ---------------------------
--- 계정 날리기
+-- 계정 삭제
 DROP USER TREELINK CASCADE;
 DROP USER TL_DML CASCADE;
--- 데이터스페이스 날리기
+-- 데이터스페이스 삭제
 DROP TABLESPACE TREELINK INCLUDING CONTENTS AND DATAFILES;
 
 
--- 계정이 안 날려진다구요? 어떤 세션이 멋대로 접속중인지 확인하세요!
+-- 계정 삭제 불가 시 현재 접속 중인 세션 확인
 SELECT 'ALTER SYSTEM KILL SESSION ''' || SID || ',' || SERIAL# || ''' IMMEDIATE;'
 FROM V$SESSION
 WHERE USERNAME = 'APP_USER';

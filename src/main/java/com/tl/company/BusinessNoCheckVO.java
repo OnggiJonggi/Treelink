@@ -24,15 +24,15 @@ public class BusinessNoCheckVO {
 	@ToString
 	public static class request{
 		
-		@NotBlank(message = "사업자 번호가 뭔가요")
-		@Pattern(regexp = CompanyRegexp.BUSINESS_NO_REGEXP, message = "사업자 번호가 이상해요")
+		@NotBlank(message = "사업자등록번호를 입력해 주세요")
+		@Pattern(regexp = CompanyRegexp.BUSINESS_NO_REGEXP, message = "사업자등록번호 형식이 올바르지 않습니다")
 		private String businessNo;
 		
-		@NotBlank(message = "대표 이름이 뭐에요")
-		@Pattern(regexp = CompanyRegexp.REPRESENTATIVE_NAME_REGEXP, message = "대표 이름이 이상해요")
+		@NotBlank(message = "대표자 이름을 입력해 주세요")
+		@Pattern(regexp = CompanyRegexp.REPRESENTATIVE_NAME_REGEXP, message = "대표자 이름 형식이 올바르지 않습니다")
 		private String representativeName;
 		
-		@NotNull(message = "창립일이 언제에요")
+		@NotNull(message = "창립일을 입력해 주세요")
 		@DateTimeFormat(pattern = "yyyy-MM-dd")
 		private LocalDate createdOn;
 	}

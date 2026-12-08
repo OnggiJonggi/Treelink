@@ -104,7 +104,7 @@ public class EvalService {
 				throw new CustomException(ErrorCodeEnum.FAILED_CREATE_EVAL_SCORE_HISTORY);
 		}
 		
-		// 파일 있냐?
+		// 첨부 파일 존재 여부 확인
 		if(insert.getFileNos() != null && !insert.getFileNos().isEmpty()) {
 			
 			// 최신 HISTORY_NO 추출

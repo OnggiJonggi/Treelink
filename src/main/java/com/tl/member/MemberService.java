@@ -16,8 +16,8 @@ import com.tl.global.security.role.RoleEnum;
 import lombok.RequiredArgsConstructor;
 
 /**
- * 회원 계정 관리 클라쓰
- * 로그인/로그아웃은 MemberSecurityService가서 찾아라
+ * 회원 계정 관리 서비스
+ * 로그인/로그아웃은 MemberSecurityService에서 처리
  */
 @Service
 @RequiredArgsConstructor
@@ -127,7 +127,7 @@ public class MemberService{
 	@Transactional
 	public void updateMemberRole(int memberNo, RoleEnum role) {
 		
-		// 권한 지워버려
+		// 기존 권한 삭제
 		int deleteResult = memberMapper.deleteRole(memberNo);
 		if(deleteResult==0) throw new CustomException(ErrorCodeEnum.FAILED_DELETE_ROLE);
 		

@@ -31,12 +31,12 @@ public class EvalDocService {
 	 */
 	public int insertEvalDoc(FileDataVO file, String memo, int memberNo) {
 		
-		// 파일 이름 이상하면 가세요라
+		// 파일명 형식 검증 실패 시 예외 처리
 		if (file.getOriginalName() == null ||
 				!Pattern.matches(FileRegexp.ORIGINAL_NAME_NO_REGEXP, file.getOriginalName())
 				) throw new CustomException(ErrorCodeEnum.FILE_FORBIDDEN);
 		
-		// 메모 이상하면 가세요라
+		// 메모 형식 검증 실패 시 예외 처리
 		if(memo == null
 				|| !Pattern.matches(FileRegexp.EVAL_MEMO, memo))
 			throw new CustomException(ErrorCodeEnum.FILE_FORBIDDEN);
@@ -58,7 +58,7 @@ public class EvalDocService {
 	}
 
 	/**
-	 * 업체 평가 서류 내놔
+	 * 업체 평가 서류 조회
 	 */
 	public String getSavePath(int companyNo, int fileNo, boolean isAll) {
 		

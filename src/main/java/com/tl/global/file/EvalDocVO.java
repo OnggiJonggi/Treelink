@@ -23,8 +23,8 @@ public class EvalDocVO {
 	public static class Insert {
 		private int fileNo;
 		
-		@NotBlank(message="메모가 없어요")
-		@Pattern(regexp = FileRegexp.EVAL_MEMO, message="메모가 이상해요")
+		@NotBlank(message="메모를 입력해 주세요")
+		@Pattern(regexp = FileRegexp.EVAL_MEMO, message="메모 형식이 올바르지 않습니다")
 		private String memo;
 	}
 	

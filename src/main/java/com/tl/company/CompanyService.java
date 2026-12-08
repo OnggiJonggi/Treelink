@@ -109,7 +109,7 @@ public class CompanyService {
 		// 주 종목 삭제
 		companyMapper.deleteCompanySpecialty(company.getCompanyNo());
 		
-		// 갈아치울 주 종목이 있으면 갈아버려
+		// 변경할 주 종목이 있으면 재등록
 		if(company.getOption() != null && !company.getOption().isEmpty()) {
 			
 			// 주 종목 새로 삽입
@@ -144,7 +144,7 @@ public class CompanyService {
 	@Transactional
 	public void updateIntro(String intro, int companyNo, int memberNo) {
 		
-		// 나쁜 태그 대롱대롱 하지요
+		// HTML 입력값 XSS 소독
 		intro = sanitizeComponent.summernote(intro);
 		
 		// 소개문 업데이트
@@ -188,7 +188,7 @@ public class CompanyService {
 	}
 	
 	/**
-	 * 이 업체 위치 내놔
+	 * 업체 위치 목록 조회
 	 */
 	public List<CompanyVO.LocationDetail> getLocaions(int companyNo) {
 
@@ -198,7 +198,7 @@ public class CompanyService {
 	}
 
 	/**
-	 * 업체 위치 추가하실게요
+	 * 업체 위치 추가
 	 */
 	@Transactional
 	public void insertLocation(CompanyVO.InsertLocation companyLocation) {
@@ -276,9 +276,9 @@ public class CompanyService {
 	public void updateManagement(ManagementVO.Insert insert, int locationNo) {
 		
 		/**
-		 * LOCATION 테이블에서 행 날리기
-		 * MANAGEMENT_STATUS은 LOCATION과 ON DELETE CASCADE으로 연결되었으므로
-		 * MANAGEMENT_STATUS 행도 같이 날라감
+		 * LOCATION 테이블 행 삭제
+		 * MANAGEMENT_STATUS는 LOCATION과 ON DELETE CASCADE로 연결되어 있어
+		 * 연관된 MANAGEMENT_STATUS 행도 함께 삭제됨
 		 */
 		int result1 = companyMapper.deleteLocationByCompanyNo(insert.getCompanyNo(), locationNo);
 		if(result1==0) throw new CustomException(ErrorCodeEnum.FAILED_DELETE_LOCATION);

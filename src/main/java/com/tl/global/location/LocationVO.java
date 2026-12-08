@@ -28,14 +28,14 @@ public class LocationVO {
 		private double longitude;
 		
 		@NotBlank(message="주소를 입력해 주세요")
-		@Pattern(regexp = LocationRegexp.ADDRESS_REGEXP, message = "도로롱주소가 이상해요")
+		@Pattern(regexp = LocationRegexp.ADDRESS_REGEXP, message = "도로명 주소 형식이 올바르지 않습니다")
 		private String address;
 		
 		@NotBlank(message="시/도를 입력해 주세요")
-		@Pattern(regexp = LocationRegexp.SIDO_REGEXP, message = "시/도 이름이 이상해요")
+		@Pattern(regexp = LocationRegexp.SIDO_REGEXP, message = "시/도 이름 형식이 올바르지 않습니다")
 		private String sido;
 		
-		@Pattern(regexp = LocationRegexp.SIGUNGU_REGEXP, message = "시/군/구 이름이 이상해요")
+		@Pattern(regexp = LocationRegexp.SIGUNGU_REGEXP, message = "시/군/구 이름 형식이 올바르지 않습니다")
 		private String sigungu;
 	}
 	
@@ -95,7 +95,7 @@ public class LocationVO {
 	@AllArgsConstructor
 	public static class GeocodingApiResponseWrapper2 {
 		private GeocodingApiResponse address; // 지번
-		private GeocodingApiResponse road_address; // 도로롱
+		private GeocodingApiResponse road_address; // 도로명
 	}
 
 	@Data

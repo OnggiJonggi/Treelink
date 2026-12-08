@@ -12,7 +12,7 @@ import com.tl.global.security.role.RoleEnum;
 public class MainController {
 	
 	/**
-	 * 메인 화면으로 끄져라.
+	 * 메인 화면으로 이동
 	 * 
 	 * 비 로그인, 로그인, 관리자, 컨설턴트에 따른 페이지 분기 
 	 */

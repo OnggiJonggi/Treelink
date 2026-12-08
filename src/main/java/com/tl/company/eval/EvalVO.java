@@ -63,8 +63,8 @@ public class EvalVO {
 		
 		// EVALUATION_HISTORY 테이블
 		private Integer historyNo;
-		@NotBlank(message="평가 수정 이유가 없어요")
-		@Pattern(regexp = EvalRegexp.ACTION_RESON, message="이유가 이상해요")
+		@NotBlank(message="평가 수정 사유를 입력해 주세요")
+		@Pattern(regexp = EvalRegexp.ACTION_RESON, message="평가 수정 사유 형식이 올바르지 않습니다")
 		private String actionReson;
 		
 		private Integer revisionNo;
@@ -83,12 +83,12 @@ public class EvalVO {
 		private Integer itemNo;
 		private Integer score;
 		
-		@NotBlank(message="점수 배정 이유가 없어요")
-		@Pattern(regexp = EvalRegexp.RESON, message="이유가 이상해요")
+		@NotBlank(message="점수 배정 사유를 입력해 주세요")
+		@Pattern(regexp = EvalRegexp.RESON, message="점수 배정 사유 형식이 올바르지 않습니다")
 		private String reson;
 		
 		// EVALUATION_ITEM 테이블
-		@NotBlank(message="점수 항목이 없어요")
+		@NotBlank(message="평가 항목을 입력해 주세요")
 		private String field;
 	}
 	

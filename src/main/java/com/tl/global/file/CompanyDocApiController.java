@@ -79,10 +79,10 @@ public class CompanyDocApiController {
 		// 관리자이면 모든 업체 조회 가능
 		if(isAdmin) url = companyDocService.getSavePath(companyNo, true);
 		
-		// 안 관리자이면 활성화된 업체만 조회 가능
+		// 비관리자는 활성화된 업체만 조회 가능
 		else url = companyDocService.getSavePath(companyNo, false);
 		
-		// 없으면 가세요
+		// 조회 결과 없을 시 404 반환
 		if(url == null || url.isEmpty()) return ResponseEntity.notFound().build();
 		
 		return ResponseEntity.ok().body(url);
@@ -215,7 +215,7 @@ public class CompanyDocApiController {
 		// 관리자는 모든 업체 조회
 		if(isAdmin) url = companyDocService.getIntroImage(companyNo, changedName, CompanyStatusEnum.ACTIVE);
 			
-		// 안 관리자면 못봄 ㅇㅇ
+		// 비관리자는 제한 조회
 		else url = companyDocService.getIntroImage(companyNo, changedName, null);
 		
 		return ResponseEntity.ok().body(url);

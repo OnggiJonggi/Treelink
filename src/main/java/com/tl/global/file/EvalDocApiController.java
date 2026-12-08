@@ -83,7 +83,7 @@ public class EvalDocApiController {
 			url = evalDocService.getSavePath(companyNo, fileNo, false);
 		}
 		
-		// 없으면 가세요
+		// 조회 결과 없을 시 404 반환
 		if(url == null || url.isEmpty()) return ResponseEntity.notFound().build();
 		
 		return ResponseEntity.ok().body(url);

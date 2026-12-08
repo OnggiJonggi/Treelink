@@ -18,7 +18,7 @@ public enum ErrorCodeEnum {
 	/**
 	 * MEMBER
 	 */
-	CANNOT_LOGIN(HttpStatus.INTERNAL_SERVER_ERROR, "MEMBER-001", "로그인이 안 되는데요"),
+	CANNOT_LOGIN(HttpStatus.INTERNAL_SERVER_ERROR, "MEMBER-001", "로그인에 실패했습니다"),
 	CANNOT_CREATE_MEMBER(HttpStatus.INTERNAL_SERVER_ERROR, "MEMBER-002", "새로운 회원을 생성할 수 없습니다"),
 	ID_IS_DUPLICATED(HttpStatus.BAD_REQUEST, "MEMBER-003", "이미 사용된 아이디입니다"),
 	NICKNAME_IS_DUPLICATED(HttpStatus.BAD_REQUEST, "MEMBER-004", "이미 사용된 닉네임입니다"),
@@ -84,11 +84,11 @@ public enum ErrorCodeEnum {
 	 * FILE
 	 */
 	FAILED_CREATE_FILE_HISTORY(HttpStatus.INTERNAL_SERVER_ERROR, "FILE-002", "파일 기록 생성에 실패했습니다"),
-	FILE_INFO_NOT_FOUND(HttpStatus.NOT_FOUND, "FILE-003", "파일 메타데이터가 없어요"),
-	FILE_NOT_FOUND(HttpStatus.NOT_FOUND, "FILE-004", "그런 파일 없어요"),
-	FILE_FORBIDDEN(HttpStatus.BAD_REQUEST, "FILE-005", "잘못된 파일이에요"),
-	DOC_TYPE_FORBIDDEN(HttpStatus.BAD_REQUEST, "FILE-006", "서류 타입이 이상해요"),
-	FILE_EXPIRE_ON_FORBIDDEN(HttpStatus.BAD_REQUEST, "FILE-007", "파일 만료일이 이상해요"),
+	FILE_INFO_NOT_FOUND(HttpStatus.NOT_FOUND, "FILE-003", "파일 메타데이터를 찾을 수 없습니다"),
+	FILE_NOT_FOUND(HttpStatus.NOT_FOUND, "FILE-004", "해당 파일을 찾을 수 없습니다"),
+	FILE_FORBIDDEN(HttpStatus.BAD_REQUEST, "FILE-005", "올바르지 않은 파일입니다"),
+	DOC_TYPE_FORBIDDEN(HttpStatus.BAD_REQUEST, "FILE-006", "서류 타입 형식이 올바르지 않습니다"),
+	FILE_EXPIRE_ON_FORBIDDEN(HttpStatus.BAD_REQUEST, "FILE-007", "파일 만료일이 올바르지 않습니다"),
 	
 	
 	/**

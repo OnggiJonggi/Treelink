@@ -68,7 +68,7 @@ public class GeocodingService {
         
         GeocodingApiResponseWrapper2 doc = response.getBody().getDocuments().get(0);
         
-        // 도로롱 주소 없으면 지번 주소 대신 사용
+        // 도로명 주소 없으면 지번 주소 대신 사용
         GeocodingApiResponse target = (doc.getRoad_address() != null) 
                 ? doc.getRoad_address() 
                 : doc.getAddress();

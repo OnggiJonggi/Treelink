@@ -39,15 +39,15 @@ public class CompanyDocService {
 		if(request.getDocType().equals(DocTypeEnum.LOGO.name()))
 			throw new CustomException(ErrorCodeEnum.DOC_TYPE_FORBIDDEN);
 		
-		// 파일 이름 내놔
+		// 원본 파일명 추출
 		String originalName = request.getFile().getOriginalName();
 
-		// 파일 이름 이상하면 가세요라
+		// 파일명 형식 검증 실패 시 예외 처리
 		if (originalName == null ||
 				!Pattern.matches(FileRegexp.ORIGINAL_NAME_NO_REGEXP, originalName)
 				) throw new CustomException(ErrorCodeEnum.FILE_FORBIDDEN);
 		
-		// 서류 타입 이상하면 가세요라
+		// 서류 타입 형식 검증 실패 시 예외 처리
 		if(request.getDocType() == null
 				|| !Pattern.matches(FileRegexp.DOC_TYPE_REGEXP, request.getDocType()))
 			throw new CustomException(ErrorCodeEnum.DOC_TYPE_FORBIDDEN);
@@ -56,10 +56,8 @@ public class CompanyDocService {
 		if(request.getExpireOn() == null
 				|| request.getExpireOn().isAfter(LocalDate.now())) {
 			/*
-			 * 통과!
-			 * !expireOn.isAfter(LocalDate.now())처럼 사용하면
-			 * 오늘 이후(오늘 포함)이 되요
-			 * 오늘이 포함되면 안 되니까 이르케 쓸게요
+			 * 만료일이 오늘 이후(오늘 미포함)인 경우만 허용
+			 * !expireOn.isAfter(LocalDate.now()) 사용 시 오늘 날짜가 포함되므로 별도 조건으로 검증
 			 */
 		}else throw new CustomException(ErrorCodeEnum.FILE_EXPIRE_ON_FORBIDDEN);
 		
@@ -122,7 +120,7 @@ public class CompanyDocService {
 		history.setAction(FileStatusEnum.DELETED);
 		history.setActionBy(memberNo);
 		
-		// 지워
+		// 파일 메타데이터 삭제 및 기록 저장
 		companyDocMapper.deleteDoc(fileNo);
 		fileMapper.insertHistory(history);
 	}
@@ -140,7 +138,7 @@ public class CompanyDocService {
 		// DB에 이미 로고 파일이 있나요?
 		FileInfoVO.History oldHistory = companyDocMapper.selectInfoForLogoHistory(companyNo);
 		
-		// 아니삣삐야지금로고파일이있다고한거니??있으면밀어버리고새로넣어야지모하는거야
+		// 기존 로고 파일이 존재하면 삭제 후 신규 등록
 		if(oldHistory != null) {
 			
 			// 삭제 기록 추가
@@ -150,7 +148,7 @@ public class CompanyDocService {
 			int result1 = fileMapper.insertHistory(oldHistory);
 			if(result1==0) throw new CustomException(ErrorCodeEnum.FAILED_CREATE_FILE_HISTORY);
 			
-			// 지워.
+			// 기존 로고 파일 삭제
 			int result2 = companyDocMapper.deleteLogo(oldHistory.getFileNo());
 			if(result2==0) throw new CustomException(ErrorCodeEnum.FAILED_CREATE_FILE_HISTORY);
 		}
@@ -179,7 +177,7 @@ public class CompanyDocService {
 		
 		FileInfoVO.Basic basic = companyDocMapper.selectLogoSavePath(companyNo, isAll);
 		
-		// 뭐야 없잖아...
+		// 로고 파일이 없는 경우 null 반환
 		if(basic==null || basic.getSavePath()==null) return null;
 		
 		// S3에서 url가져오기

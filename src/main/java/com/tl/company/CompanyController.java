@@ -141,7 +141,7 @@ public class CompanyController {
 		
 		int companyNo = cryptoComponent.decrypt(encCompanyNo);
 		
-		// 네비 바에게 여기가 어디고 나는 누구인지 알려줌
+		// 네비게이션 바 현재 메뉴 및 업체 식별번호 전달
 		model.addAttribute("companyMenu", "basic");
 		
 		// 데이터 조회
@@ -170,7 +170,7 @@ public class CompanyController {
 			// 사업체 정보 수정용 객체 전달
 			model.addAttribute("companyRegistor", new CompanyVO.Registor());
 			
-		// 관리자가 아닌 사람이, 상태가 ACTIVE가 아닌 업체 데이터에 접근하면 떽! 이야
+		// 비관리자가 ACTIVE 상태가 아닌 업체 데이터에 접근 시 차단
 		} else if(detail.getStatus() != CompanyStatusEnum.ACTIVE)
 			throw new CustomException(ErrorCodeEnum.NO_PERMISSION_FOR_VIEW_COMPANY);
 		
@@ -195,7 +195,7 @@ public class CompanyController {
 		
 		int companyNo = cryptoComponent.decrypt(encCompanyNo);
 		
-		// 네비 바에게 여기가 어디고 나는 누구인지 알려줌
+		// 네비게이션 바 현재 메뉴 및 업체 식별번호 전달
 		model.addAttribute("companyMenu", "intro");
 		model.addAttribute("encCompanyNo", encCompanyNo);
 		
@@ -205,7 +205,7 @@ public class CompanyController {
 		// 관리자 권한 : 전체 조회
 		if(isAdmin) intro = companyService.getIntro(companyNo, null);
 			
-		// 권한 없으면 손가락이나 빠쇼
+		// 일반 권한 : 활성화된 업체만 조회
 		else intro = companyService.getIntro(companyNo, CompanyStatusEnum.ACTIVE);
 		
 		model.addAttribute("companyIntro", intro);
@@ -229,7 +229,7 @@ public class CompanyController {
 		
 		int companyNo = cryptoComponent.decrypt(encCompanyNo);
 		
-		// 네비 바에게 여기가 어디고 나는 누구인지 알려줌
+		// 네비게이션 바 현재 메뉴 및 업체 식별번호 전달
 		model.addAttribute("companyMenu", "location");
 		model.addAttribute("encCompanyNo", encCompanyNo);
 		
@@ -273,7 +273,7 @@ public class CompanyController {
 		// 관리자 권한 : 전체 조회
 		if(isAdmin) result = companyService.getManagement(new ManagementVO.Search(companyNo, true));
 			
-		// 권한 없으면 손가락이나 빠쇼
+		// 일반 권한 : 공개된 작업 현황만 조회
 		else result = companyService.getManagement(new ManagementVO.Search(companyNo, false));
 		
 		// 식별번호 암호화
@@ -285,7 +285,7 @@ public class CompanyController {
 		// 넣어두기
 		model.addAttribute("result", result);
 		
-		// 네비 바에게 여기가 어디고 나는 누구인지 알려줌
+		// 네비게이션 바 현재 메뉴 및 업체 식별번호 전달
 		model.addAttribute("companyMenu", "management");
 		model.addAttribute("encCompanyNo", encCompanyNo);
 		
@@ -337,7 +337,7 @@ public class CompanyController {
 		
 		model.addAttribute("eval", result);
 		
-		// 네비 바에게 여기가 어디고 나는 누구인지 알려줌
+		// 네비게이션 바 현재 메뉴 및 업체 식별번호 전달
 		model.addAttribute("companyMenu", "eval");
 		model.addAttribute("encCompanyNo", encCompanyNo);
 		

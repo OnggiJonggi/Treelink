@@ -84,17 +84,17 @@ public class ManagementVO {
 	public static class SearchResult{
 		private SearchResultVO<Detail> result;
 		
-		// VISIBLE이 SEMI인 놈 수
+		// VISIBLE이 SEMI인 항목 수
 		// Search.visible이 true이면 -1
 		private int semiCount;
 		
-		// VISIBLE이 ALL인 놈 수
+		// VISIBLE이 ALL인 항목 수
 		// Search.visible이 true이면 -1
 		// int allCount; - getter만 존재. 
 		
 		public int getAllCount() {
 			
-			// semiCount가 음수이면 야도 음수로 해요.
+			// semiCount가 음수이면 음수(-1) 반환
 			if(this.semiCount<0) return -1;
 			
 			return result.getTotalCount() - this.semiCount;
@@ -112,11 +112,11 @@ public class ManagementVO {
 		private int companyNo;
 		
 		@NotBlank(message="현황 이름을 작성해 주세요")
-		@Pattern(regexp = ManagementRegexp.NAME, message = "현황 이름이 이상해요")
+		@Pattern(regexp = ManagementRegexp.NAME, message = "현황 이름 형식이 올바르지 않습니다")
 		private String name;
 		
 		@NotBlank(message="상세 내용을 작성해 주세요")
-		@Pattern(regexp = ManagementRegexp.NAME, message = "상세 내용이 이상해요")
+		@Pattern(regexp = ManagementRegexp.NAME, message = "상세 내용 형식이 올바르지 않습니다")
 		private String memo;
 		
 		@DateTimeFormat(pattern = "yyyy-MM-dd")
