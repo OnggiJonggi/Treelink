@@ -106,10 +106,10 @@
             </div>
 
             <!-- 4-3: 수정 사유 (수정 모드에서만 표시) -->
-            <div class="cv-form-group" id="eval-action-reson-group" style="display:none">
-              <label class="cv-form-label" for="eval-action-reson">평가 수정 사유 <span class="cv-required">*</span></label>
-              <textarea id="eval-action-reson" class="cv-form-control" maxlength="100" placeholder="100자 이내"></textarea>
-              <div class="cv-form-error" id="eval-err-action-reson"></div>
+            <div class="cv-form-group" id="eval-action-reason-group" style="display:none">
+              <label class="cv-form-label" for="eval-action-reason">평가 수정 사유 <span class="cv-required">*</span></label>
+              <textarea id="eval-action-reason" class="cv-form-control" maxlength="100" placeholder="100자 이내"></textarea>
+              <div class="cv-form-error" id="eval-err-action-reason"></div>
             </div>
           </form>
         </div>
@@ -164,8 +164,8 @@
           bonus: [41, 42, 43]
         };
         var GROUP_TOP = { transparency: 10, responsibility: 20, reliability: 30, bonus: 40 };
-        var RESON_REGEXP = /^[ㄱ-ㅎ가-힣a-zA-Z0-9!@#$%^*()_+\-=\[\]{};:,.?/~₩·\s]{1,1000}$/;
-        var ACTION_RESON_REGEXP = /^[ㄱ-ㅎ가-힣a-zA-Z0-9!@#$%^*()_+\-=\[\]{};:,.?/~₩·\s]{1,100}$/;
+        var REASON_REGEXP = /^[ㄱ-ㅎ가-힣a-zA-Z0-9!@#$%^*()_+\-=\[\]{};:,.?/~₩·\s]{1,1000}$/;
+        var ACTION_REASON_REGEXP = /^[ㄱ-ㅎ가-힣a-zA-Z0-9!@#$%^*()_+\-=\[\]{};:,.?/~₩·\s]{1,100}$/;
         var MEMO_REGEXP = /^[^&<>"';]{1,20}$/;
 
         function itemDef(itemNo) {
@@ -221,21 +221,21 @@
             return '<div class="eval-item-card eval-item--sub">' +
               '<div class="eval-item-top"><span class="eval-item-field">' + escapeHtml(s.field) + '</span>' +
               '<span class="eval-item-score">' + s.score + '점</span></div>' +
-              '<div class="eval-item-reson">' + escapeHtml(s.reson) + '</div></div>';
+              '<div class="eval-item-reason">' + escapeHtml(s.reason) + '</div></div>';
           }
           function topCardHtml(itemNo) {
             var s = map[itemNo]; if (!s) return '';
             return '<div class="eval-item-card eval-item--top">' +
               '<div class="eval-item-top"><span class="eval-item-field">' + escapeHtml(s.field) + '</span>' +
               '<span class="eval-item-score">' + s.score + '점</span></div>' +
-              '<div class="eval-item-reson">' + escapeHtml(s.reson) + '</div></div>';
+              '<div class="eval-item-reason">' + escapeHtml(s.reason) + '</div></div>';
           }
           function totalCardHtml(itemNo) {
             var s = map[itemNo]; if (!s) return '';
             return '<div class="eval-item-card eval-item--total">' +
               '<div class="eval-item-top"><span class="eval-item-field">' + escapeHtml(s.field) + '</span>' +
               '<span class="eval-item-grade">' + gradeLabel(s.score) + '</span></div>' +
-              '<div class="eval-item-reson">' + escapeHtml(s.reson) + '</div></div>';
+              '<div class="eval-item-reason">' + escapeHtml(s.reason) + '</div></div>';
           }
 
           groups.forEach(function (g) {
@@ -354,7 +354,7 @@
           ITEM_ORDER.forEach(function (def) {
             var s = map[def.itemNo];
             var score = s ? s.score : 0;
-            var reson = s ? s.reson : '';
+            var reason = s ? s.reason : '';
             var checkboxHtml = isEditMode
               ? '<label class="eval-edit-check"><input type="checkbox" class="eval-item-edit-toggle" data-item-no="' + def.itemNo + '"> 수정</label>'
               : '';
@@ -372,8 +372,8 @@
               '<span class="eval-form-item-field">' + def.field + (def.type === 'sub' ? ' (' + def.min + '~' + def.max + '점)' : '') + '</span>' +
               checkboxHtml + '</div>' +
               '<div class="eval-form-item-body">' + scoreInputHtml +
-              '<textarea class="cv-form-control eval-reson-input" data-item-no="' + def.itemNo + '" maxlength="1000" placeholder="점수 산정 이유 (1~1000자)" ' +
-              (isEditMode ? 'disabled' : '') + '>' + escapeHtml(reson) + '</textarea></div>' +
+              '<textarea class="cv-form-control eval-reason-input" data-item-no="' + def.itemNo + '" maxlength="1000" placeholder="점수 산정 이유 (1~1000자)" ' +
+              (isEditMode ? 'disabled' : '') + '>' + escapeHtml(reason) + '</textarea></div>' +
               '<div class="cv-form-error eval-form-err" data-item-no="' + def.itemNo + '"></div>' +
               '</div>';
           });
@@ -385,8 +385,8 @@
           document.querySelectorAll('.eval-form-item').forEach(function (row) {
             var no = Number(row.dataset.itemNo);
             var scoreInput = row.querySelector('.eval-score-input');
-            var resonInput = row.querySelector('.eval-reson-input');
-            map[no] = { itemNo: no, score: Number(scoreInput.value) || 0, reson: resonInput.value };
+            var reasonInput = row.querySelector('.eval-reason-input');
+            map[no] = { itemNo: no, score: Number(scoreInput.value) || 0, reason: reasonInput.value };
           });
           return map;
         }
@@ -416,9 +416,9 @@
             chk.addEventListener('change', function () {
               var row = chk.closest('.eval-form-item');
               var scoreInput = row.querySelector('.eval-score-input');
-              var resonInput = row.querySelector('.eval-reson-input');
+              var reasonInput = row.querySelector('.eval-reason-input');
               var type = row.dataset.type;
-              resonInput.disabled = !chk.checked;
+              reasonInput.disabled = !chk.checked;
               if (type === 'sub') scoreInput.disabled = !chk.checked;
             });
           });
@@ -427,8 +427,8 @@
         function openModal(mode, eval) {
           isEditMode = mode === 'edit';
           document.getElementById('eval-modal-title').textContent = isEditMode ? '평가 수정' : '평가 생성';
-          document.getElementById('eval-action-reson-group').style.display = isEditMode ? '' : 'none';
-          document.getElementById('eval-action-reson').value = '';
+          document.getElementById('eval-action-reason-group').style.display = isEditMode ? '' : 'none';
+          document.getElementById('eval-action-reason').value = '';
           attachedFiles = [];
           existingFiles = (isEditMode && eval && eval.files) ? eval.files.map(function (f) {
             return { encFileNo: f.encFileNo, originalName: f.originalName, memo: f.memo, fileSize: f.fileSize, removed: false };
@@ -551,25 +551,25 @@
 
             var def = itemDef(no);
             var scoreInput = row.querySelector('.eval-score-input');
-            var resonInput = row.querySelector('.eval-reson-input');
+            var reasonInput = row.querySelector('.eval-reason-input');
             var score = Number(scoreInput.value);
-            var reson = resonInput.value;
+            var reason = reasonInput.value;
 
             if (type === 'sub' && (isNaN(score) || score < def.min || score > def.max)) {
               errEl.textContent = def.min + '~' + def.max + '점 사이의 정수를 입력해주세요.';
               valid = false;
             }
-            if (!RESON_REGEXP.test(reson)) {
+            if (!REASON_REGEXP.test(reason)) {
               errEl.textContent = (errEl.textContent ? errEl.textContent + ' ' : '') + '이유를 1~1000자로 입력해주세요.';
               valid = false;
             }
-            scoresToSend.push({ itemNo: no, score: score, field: def.field, reson: reson });
+            scoresToSend.push({ itemNo: no, score: score, field: def.field, reason: reason });
           });
 
-          var actionReson = isEditMode ? document.getElementById('eval-action-reson').value : 'NEW';
-          var actionErrEl = document.getElementById('eval-err-action-reson');
+          var actionReason = isEditMode ? document.getElementById('eval-action-reason').value : 'NEW';
+          var actionErrEl = document.getElementById('eval-err-action-reason');
           if (actionErrEl) actionErrEl.textContent = '';
-          if (isEditMode && !ACTION_RESON_REGEXP.test(actionReson)) {
+          if (isEditMode && !ACTION_REASON_REGEXP.test(actionReason)) {
             if (actionErrEl) actionErrEl.textContent = '수정 사유를 1~100자로 입력해주세요.';
             valid = false;
           }
@@ -582,7 +582,7 @@
           existingFiles.forEach(function (f) { if (!f.removed) encFileNos.push(f.encFileNo); });
           attachedFiles.forEach(function (f) { if (f.encFileNo) encFileNos.push(f.encFileNo); });
 
-          return valid ? { scores: scoresToSend, actionReson: actionReson, encFileNos: encFileNos } : null;
+          return valid ? { scores: scoresToSend, actionReason: actionReason, encFileNos: encFileNos } : null;
         }
 
         document.getElementById('eval-form-submit-btn').addEventListener('click', function () {
@@ -591,7 +591,7 @@
 
           var payload = {
             scores: data.scores,
-            actionReson: data.actionReson,
+            actionReason: data.actionReason,
             encFileNos: data.encFileNos
           };
 
@@ -655,7 +655,7 @@
               '<span class="eval-history-revision">리비전 #' + h.revisionNo + '</span>' +
               '<span class="eval-history-nickname">' + escapeHtml(h.nickname) + '</span>' +
               '<span class="eval-history-date">' + formatDateArr(h.updateAt) + '</span></div>' +
-              '<div class="eval-history-card-row2">' + escapeHtml(h.actionReson) + '</div>' +
+              '<div class="eval-history-card-row2">' + escapeHtml(h.actionReason) + '</div>' +
               '</div>';
           });
           document.getElementById('eval-history-list').innerHTML = html || '<div class="cv-empty-state cv-text-muted cv-text-sm">평가 기록이 없습니다.</div>';
@@ -710,7 +710,7 @@
             '<span class="eval-history-revision">리비전 #' + detail.revisionNo + '</span>' +
             '<span class="eval-history-nickname">' + escapeHtml(detail.nickname) + '</span>' +
             '<span class="eval-history-date">' + formatDateArr(detail.updateAt) + '</span>';
-          document.getElementById('eval-revision-reason').textContent = detail.actionReson;
+          document.getElementById('eval-revision-reason').textContent = detail.actionReason;
           renderScoresView(detail.scores, 'eval-revision-scores');
           renderFilesView(detail.files, 'eval-revision-files');
 

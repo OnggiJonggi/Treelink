@@ -10,7 +10,7 @@
     <collection property="scores" ofType="EvalScoreDetail">
       <id property="itemNo" column="ITEM_NO"/>
       <result property="score" column="SCORE"/>
-      <result property="reson" column="RESON"/>
+      <result property="reason" column="REASON"/>
       <result property="field" column="FIELD"/>
     </collection>
 
@@ -29,13 +29,13 @@
     <result property="evaluateBy" column="EVALUATE_BY"/>
     <result property="revisionNo" column="REVISION_NO"/>
     <result property="updateAt" column="UPDATE_AT"/>
-    <result property="actionReson" column="ACTION_RESON"/>
+    <result property="actionReason" column="ACTION_REASON"/>
     <result property="nickname" column="NICKNAME"/>
 
     <collection property="scores" ofType="EvalScoreDetail">
       <id property="itemNo" column="ITEM_NO"/>
       <result property="score" column="SCORE"/>
-      <result property="reson" column="RESON"/>
+      <result property="reason" column="REASON"/>
       <result property="field" column="FIELD"/>
     </collection>
 
@@ -53,7 +53,7 @@
     select
       E.EVALUATION_NO
       ,ES.SCORE
-      ,ES.RESON
+      ,ES.REASON
       ,EI.ITEM_NO
       ,EI.FIELD
       ,ED.MEMO
@@ -94,12 +94,12 @@
   <insert id="insertScore" parameterType="EvalInsert">
     insert all
       <foreach collection="scores" item="item">
-        into EVALUATION_SCORE(EVALUATION_NO, ITEM_NO, SCORE, RESON)
+        into EVALUATION_SCORE(EVALUATION_NO, ITEM_NO, SCORE, REASON)
         values (
           #{evaluationNo}
           ,#{item.itemNo}
           ,#{item.score}
-          ,#{item.reson}
+          ,#{item.reason}
         )
       </foreach>
     select 1 from dual
@@ -109,19 +109,19 @@
     useGeneratedKeys="true"
     keyProperty="historyNo"
     keyColumn="HISTORY_NO">
-    insert into EVALUATION_HISTORY(EVALUATION_NO, EVALUATE_BY, REVISION_NO, ACTION_RESON)
-      values (#{evaluationNo}, #{actionBy}, #{revisionNo}, #{actionReson})
+    insert into EVALUATION_HISTORY(EVALUATION_NO, EVALUATE_BY, REVISION_NO, ACTION_REASON)
+      values (#{evaluationNo}, #{actionBy}, #{revisionNo}, #{actionReason})
   </insert>
 
   <insert id="insertHistoryScore" parameterType="EvalInsert">
     insert all
       <foreach collection="scores" item="item">
-        into EVALUATION_SCORE_HISTORY(HISTORY_NO, ITEM_NO, SCORE, RESON)
+        into EVALUATION_SCORE_HISTORY(HISTORY_NO, ITEM_NO, SCORE, REASON)
         values (
           #{historyNo}
           ,#{item.itemNo}
           ,#{item.score}
-          ,#{item.reson}
+          ,#{item.reason}
         )
       </foreach>
     select 1 from dual
@@ -131,7 +131,7 @@
     update EVALUATION_SCORE
     set
       SCORE = #{insertScore.score}
-      ,RESON = #{insertScore.reson}
+      ,REASON = #{insertScore.reason}
     where EVALUATION_NO = #{evaluationNo}
     and ITEM_NO = (
       select ITEM_NO
@@ -144,7 +144,7 @@
     select
       EH.REVISION_NO
       ,EH.UPDATE_AT
-      ,EH.ACTION_RESON
+      ,EH.ACTION_REASON
       ,M.NICKNAME
     from EVALUATION_HISTORY EH
     left join MEMBER M on (M.MEMBER_NO = EH.EVALUATE_BY)
@@ -178,10 +178,10 @@
       TARGET.HISTORY_NO
       ,TARGET.REVISION_NO
       ,TARGET.UPDATE_AT
-      ,TARGET.ACTION_RESON
+      ,TARGET.ACTION_REASON
       ,TARGET.NICKNAME
       ,ESH_ITEM.SCORE
-      ,ESH_ITEM.RESON
+      ,ESH_ITEM.REASON
       ,ESH_ITEM.ITEM_NO
       ,ESH_ITEM.FIELD
       ,ED.MEMO
@@ -193,7 +193,7 @@
         EH.HISTORY_NO
         ,EH.REVISION_NO
         ,EH.UPDATE_AT
-        ,EH.ACTION_RESON
+        ,EH.ACTION_REASON
         ,M.NICKNAME
         ,row_number() over (order by EH.REVISION_NO desc) as HRN
       from EVALUATION_HISTORY EH
@@ -211,7 +211,7 @@
     inner join (
       select
         ESH2.SCORE
-        ,ESH2.RESON
+        ,ESH2.REASON
         ,EI2.ITEM_NO
         ,EI2.FIELD
         ,EH2.HISTORY_NO
@@ -241,7 +241,7 @@
       EI.ITEM_NO
       ,EI.FIELD
       ,ES.SCORE
-      ,ES.RESON
+      ,ES.REASON
     from EVALUATION_SCORE ES
     inner join EVALUATION_ITEM EI on (ES.ITEM_NO = EI.ITEM_NO)
     where ES.EVALUATION_NO = #{evaluationNo}

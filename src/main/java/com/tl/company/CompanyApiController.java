@@ -258,7 +258,7 @@ public class CompanyApiController {
 	 * 관리자
 	 * 평가자
 	 * 
-	 * @Parma EvalVO.Insert.actionReson : 
+	 * @Parma EvalVO.Insert.actionReason : 
 	 * 	EVALUATION_HISTORY 테이블에 들어가는 값으로
 	 * 	신규 추가 시에도 프론트에서 넣어서 보내야 해요(@Valid때문에)
 	 * 	지금은 'NEW'를 넣도록 해 뒀어요

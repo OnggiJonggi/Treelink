@@ -41,11 +41,11 @@ public class EvalValidComponent {
 		// 항목 입력이 없음 == 파일만 바뀜 -> 건너뜀
 		if(newScores==null || newScores.isEmpty()) return true;
 		
-		// 상위/최종 항목의 reson과 "명시적으로 제출됐는지" 여부를 지우기 전에 보관
-		Map<Integer, String> submittedTopResons = new HashMap<>();
+		// 상위/최종 항목의 reason과 "명시적으로 제출됐는지" 여부를 지우기 전에 보관
+		Map<Integer, String> submittedTopReasons = new HashMap<>();
 		for (EvalVO.InsertScore s : newScores) {
 			if (isTopOrFinal(s.getItemNo())) {
-				submittedTopResons.put(s.getItemNo(), s.getReson());
+				submittedTopReasons.put(s.getItemNo(), s.getReason());
 			}
 		}
 
@@ -61,7 +61,7 @@ public class EvalValidComponent {
 		}
 
 		if (oldScores == null) {
-			appendComputedScores(newScores, submitted, TOP_ITEMS, null, submittedTopResons);
+			appendComputedScores(newScores, submitted, TOP_ITEMS, null, submittedTopReasons);
 			return true;
 		}
 
@@ -81,15 +81,15 @@ public class EvalValidComponent {
 			}
 		}
 
-		// 점수 변경 없이 상위 항목 reson만 명시적으로 제출된 경우도 재계산(포함) 대상에 추가
+		// 점수 변경 없이 상위 항목 reason만 명시적으로 제출된 경우도 재계산(포함) 대상에 추가
 		for (int top : TOP_ITEMS) {
-			if (submittedTopResons.containsKey(top)) {
+			if (submittedTopReasons.containsKey(top)) {
 				changedGroups.add(top);
 			}
 		}
 
-		boolean finalTotalSubmitted = submittedTopResons.containsKey(1);
-		boolean finalRefSubmitted = submittedTopResons.containsKey(2);
+		boolean finalTotalSubmitted = submittedTopReasons.containsKey(1);
+		boolean finalRefSubmitted = submittedTopReasons.containsKey(2);
 
 		if (changedGroups.isEmpty() && !finalTotalSubmitted && !finalRefSubmitted) {
 			return true; // 정말 아무것도 바뀐 게 없음
@@ -101,7 +101,7 @@ public class EvalValidComponent {
 		}
 		merged.putAll(submitted);
 
-		appendComputedScores(newScores, merged, changedGroups, oldMap, submittedTopResons, finalTotalSubmitted,
+		appendComputedScores(newScores, merged, changedGroups, oldMap, submittedTopReasons, finalTotalSubmitted,
 				finalRefSubmitted);
 		return true;
 	}
@@ -112,13 +112,13 @@ public class EvalValidComponent {
 
 	private void appendComputedScores(List<EvalVO.InsertScore> target, Map<Integer, Integer> scoreMap,
 			Set<Integer> targetGroups, Map<Integer, EvalVO.ScoreDetail> oldMap,
-			Map<Integer, String> submittedTopResons) {
+			Map<Integer, String> submittedTopReasons) {
 		// 신규 등록용 오버로드: 최종 종합/최종 참조 종합도 항상 포함
-		appendComputedScores(target, scoreMap, targetGroups, oldMap, submittedTopResons, true, true);
+		appendComputedScores(target, scoreMap, targetGroups, oldMap, submittedTopReasons, true, true);
 	}
 
 	private void appendComputedScores(List<EvalVO.InsertScore> target, Map<Integer, Integer> scoreMap,
-			Set<Integer> targetGroups, Map<Integer, EvalVO.ScoreDetail> oldMap, Map<Integer, String> submittedTopResons,
+			Set<Integer> targetGroups, Map<Integer, EvalVO.ScoreDetail> oldMap, Map<Integer, String> submittedTopReasons,
 			boolean forceFinalTotal, boolean forceFinalRef) {
 
 		Map<Integer, Integer> topScores = new HashMap<>();
@@ -132,7 +132,7 @@ public class EvalValidComponent {
 			}
 			topScores.put(top, sum);
 			if (targetGroups.contains(top)) {
-				target.add(new EvalVO.InsertScore(top, sum, resonOf(top, oldMap, submittedTopResons),
+				target.add(new EvalVO.InsertScore(top, sum, reasonOf(top, oldMap, submittedTopReasons),
 						TOP_FIELD_MAP.get(top)));
 			}
 		}
@@ -143,25 +143,25 @@ public class EvalValidComponent {
 
 		int finalTotal = topScores.get(10) + topScores.get(20) + topScores.get(30);
 		if (oldMap == null || finalTotalAffected) {
-			target.add(new EvalVO.InsertScore(1, finalTotal, resonOf(1, oldMap, submittedTopResons),
+			target.add(new EvalVO.InsertScore(1, finalTotal, reasonOf(1, oldMap, submittedTopReasons),
 					TOP_FIELD_MAP.get(1)));
 		}
 
 		int finalRefTotal = finalTotal + topScores.get(40);
 		if (oldMap == null || finalRefAffected) {
-			target.add(new EvalVO.InsertScore(2, finalRefTotal, resonOf(2, oldMap, submittedTopResons),
+			target.add(new EvalVO.InsertScore(2, finalRefTotal, reasonOf(2, oldMap, submittedTopReasons),
 					TOP_FIELD_MAP.get(2)));
 		}
 	}
 
-	private String resonOf(int itemNo, Map<Integer, EvalVO.ScoreDetail> oldMap,
-			Map<Integer, String> submittedTopResons) {
-		String submitted = submittedTopResons.get(itemNo);
+	private String reasonOf(int itemNo, Map<Integer, EvalVO.ScoreDetail> oldMap,
+			Map<Integer, String> submittedTopReasons) {
+		String submitted = submittedTopReasons.get(itemNo);
 		if (submitted != null && !submitted.isBlank()) {
 			return submitted;
 		}
 		if (oldMap != null && oldMap.containsKey(itemNo)) {
-			return oldMap.get(itemNo).getReson();
+			return oldMap.get(itemNo).getReason();
 		}
 		return "";
 	}

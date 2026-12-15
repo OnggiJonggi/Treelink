@@ -44,7 +44,7 @@ public class EvalVO {
 	@ToString
 	public static class ScoreDetail{
 		private int score;
-		private String reson;
+		private String reason;
 		
 		// EVALUATION_ITEM 테이블
 		private int itemNo;
@@ -64,8 +64,8 @@ public class EvalVO {
 		// EVALUATION_HISTORY 테이블
 		private Integer historyNo;
 		@NotBlank(message="평가 수정 사유를 입력해 주세요")
-		@Pattern(regexp = EvalRegexp.ACTION_RESON, message="평가 수정 사유 형식이 올바르지 않습니다")
-		private String actionReson;
+		@Pattern(regexp = EvalRegexp.ACTION_REASON, message="평가 수정 사유 형식이 올바르지 않습니다")
+		private String actionReason;
 		
 		private Integer revisionNo;
 		private Integer actionBy;
@@ -84,8 +84,8 @@ public class EvalVO {
 		private Integer score;
 		
 		@NotBlank(message="점수 배정 사유를 입력해 주세요")
-		@Pattern(regexp = EvalRegexp.RESON, message="점수 배정 사유 형식이 올바르지 않습니다")
-		private String reson;
+		@Pattern(regexp = EvalRegexp.REASON, message="점수 배정 사유 형식이 올바르지 않습니다")
+		private String reason;
 		
 		// EVALUATION_ITEM 테이블
 		@NotBlank(message="평가 항목을 입력해 주세요")
@@ -107,7 +107,7 @@ public class EvalVO {
 		
 		private int revisionNo;
 		private LocalDateTime updateAt;
-		private String actionReson;
+		private String actionReason;
 		
 		// EVALUATION_SCORE_HISTORY 테이블
 		private List<ScoreDetail> scores;

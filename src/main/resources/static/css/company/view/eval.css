@@ -88,7 +88,7 @@
   font-size: var(--text-sm);
 }
 
-.eval-item-reson {
+.eval-item-reason {
   font-size: var(--text-sm);
   color: var(--color-text-muted);
   white-space: pre-wrap;
@@ -197,7 +197,7 @@
   width: 100px;
 }
 
-.eval-reson-input {
+.eval-reason-input {
   min-height: 60px;
   resize: vertical;
 }

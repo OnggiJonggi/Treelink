@@ -114,8 +114,8 @@
   * 클라이언트가 제출한 상위 항목 및 최종 종합 점수는 신뢰하지 않고 제거(removeIf)한 뒤, 하위 세부 항목의 유효 범위를 검증하여 백엔드에서 직접 상위/최종 점수를 산출한다.
 - 리비전 스냅샷 영구 보존 (EvalService)
   * 평가 추가/수정 시 기존 최대 리비전 번호를 조회해 REVISION_NO + 1을 채번한다.
-  * 최신 조회 성능 확보를 위해 현재 평가 테이블(EVALUATION_SCORE)을 갱신함과 동시에, EVALUATION_HISTORY 및 EVALUATION_SCORE_HISTORY에 수정 사유(ACTION_RESON)와 변경 항목 스냅샷을 영구 적재한다.
-  * 신규 추가 시에도 @Valid 검증을 위해 actionReson 기본값('NEW')을 전달받는다.
+  * 최신 조회 성능 확보를 위해 현재 평가 테이블(EVALUATION_SCORE)을 갱신함과 동시에, EVALUATION_HISTORY 및 EVALUATION_SCORE_HISTORY에 수정 사유(ACTION_REASON)와 변경 항목 스냅샷을 영구 적재한다.
+  * 신규 추가 시에도 @Valid 검증을 위해 actionReason 기본값('NEW')을 전달받는다.
 
 
 9. 작업 현황 및 위치(Geocoding) 규칙
